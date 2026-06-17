@@ -1,0 +1,396 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --cor-fundo: #0f0f12;
+    --cor-card: #17171e;
+    --cor-primaria: #cda250; /* Dourado envelhecido */
+    --cor-texto: #ffffff;
+    --cor-subtexto: #9e9eaf;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- CABEÇALHO & MENU --- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(15, 15, 18, 0.95);
+    border-bottom: 1px solid #23232e;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Cria um espaço perfeito de 12px entre a imagem e o texto */
+}
+
+.logo-img {
+    height: 50px; /* Define uma altura padrão elegante para o menu */
+    width: auto;  /* Mantém a proporção correta da imagem sem distorcer */
+    object-fit: contain;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.logo span {
+    color: var(--cor-texto);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-item a {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.nav-item a:hover {
+    color: var(--cor-primaria);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* --- HERO BANNER --- */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('img/banner.png') no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 54px;
+    color: var(--cor-texto);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: var(--cor-subtexto);
+    font-size: 18px;
+    max-width: 600px;
+    margin-bottom: 35px;
+}
+
+.btn-cta {
+    background-color: var(--cor-primaria);
+    color: #000;
+    padding: 15px 35px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn-cta:hover {
+    transform: scale(1.05);
+    background-color: #e5b860;
+}
+
+/* --- SEÇÕES --- */
+section {
+    padding: 100px 20px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.titulo-secao {
+    text-align: center;
+    font-size: 36px;
+    color: var(--cor-primaria);
+    margin-bottom: 50px;
+}
+
+/* --- BOTÃO FLUTUANTE WHATSAPP --- */
+.whats-fixo {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25d366; /* Verde oficial do WhatsApp */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 999;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    overflow: hidden; 
+}
+
+/* Configuração para a imagem local ocupar o espaço correto */
+.whats-fixo img {
+    width: 60%; 
+    height: 60%;
+    object-fit: contain; 
+}
+
+/* Efeito ao passar o mouse */
+.whats-fixo:hover {
+    transform: scale(1.1);
+    background-color: #20ba5a;
+}
+
+/* --- SERVIÇOS --- */
+.grid-servicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card-servico {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden; 
+    border: 1px solid #23232e;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s;
+    z-index: 1;
+    background-color: var(--cor-card);
+}
+
+.card-conteudo {
+    position: relative;
+    padding: 50px 30px;
+    text-align: center;
+    z-index: 3;
+}
+
+.card-conteudo i {
+    font-size: 45px;
+    color: #ffffff; 
+    margin-bottom: 20px;
+    transition: color 0.4s, transform 0.4s;
+}
+
+.card-conteudo h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.card-conteudo p {
+    color: var(--cor-subtexto);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.preco {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    font-family: 'Oswald', sans-serif;
+}
+
+/* Elemento de fundo que receberá a foto e o efeito de zoom */
+.card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 2;
+}
+
+/* Imagens específicas com filtros escuros aplicados individualmente */
+.card-corte {
+    background-image: linear-gradient(rgba(15, 15, 18, 0.88), rgba(15, 15, 18, 0.88)), 
+                      url('img/corte.png');
+}
+
+.card-barba {
+    background-image: linear-gradient(rgba(15, 15, 18, 0.88), rgba(15, 15, 18, 0.88)), 
+                      url('img/barba.png');
+}
+
+.card-combo {
+    background-image: linear-gradient(rgba(15, 15, 18, 0.88), rgba(15, 15, 18, 0.88)), 
+                      url('img/cabelo-e-barba.png');
+}
+
+/* --- ATIVAÇÃO DOS EFEITOS DINÂMICOS (HOVER) --- */
+.card-servico:hover {
+    transform: translateY(-8px);
+    border-color: var(--cor-primaria);
+    box-shadow: 0 10px 20px rgba(205, 162, 80, 0.1);
+}
+
+.card-servico:hover .card-bg {
+    transform: scale(1.1);
+}
+
+.card-servico:hover .card-conteudo i {
+    color: var(--cor-primaria);
+    transform: translateY(-3px);
+}
+
+/* --- LOCALIZAÇÃO & CONTATO --- */
+.bloco-contato {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.info-local h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--cor-primaria);
+}
+
+.info-local p {
+    margin-bottom: 30px;
+    color: var(--cor-subtexto);
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    border-radius: 6px;
+}
+
+/* --- RODAPÉ --- */
+footer {
+    background-color: #0a0a0c;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid #23232e;
+    color: var(--cor-subtexto);
+    font-size: 14px;
+}
+
+.redes-sociais {
+    margin-bottom: 20px;
+}
+
+.redes-sociais a {
+    font-size: 24px;
+    margin: 0 15px;
+    transition: color 0.3s;
+}
+
+.redes-sociais a:hover {
+    color: var(--cor-primaria);
+}
+
+/* --- RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 75px;
+        right: -100%;
+        width: 100%;
+        height: calc(100vh - 75px);
+        background-color: var(--cor-fundo);
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        gap: 40px;
+        transition: 0.4s ease;
+        border-top: 1px solid #23232e;
+        z-index: 999;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .bloco-contato {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    /* Botão de destaque para o Instagram no menu de navegação */
+.nav-menu .nav-item a[href*="instagram"] {
+    color: var(--cor-primaria);
+    border: 1px solid var(--cor-primaria);
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.nav-menu .nav-item a[href*="instagram"]:hover {
+    background-color: var(--cor-primaria);
+    color: #000;
+}
+
+/* Estilo para o botão de agendamento externo no menu superior */
+.nav-menu .nav-item .btn-menu-agendar {
+    background-color: var(--cor-primaria);
+    color: #000 !important; 
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.nav-menu .nav-item .btn-menu-agendar:hover {
+    background-color: #e5b860;
+    transform: scale(1.05);
+}
+
+}
