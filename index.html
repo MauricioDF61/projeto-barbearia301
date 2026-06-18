@@ -3,122 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barbearia 301</title>
+    <title>Barbearia 301 | Corte de Cabelo e Barba em Águas Claras</title>
+    
+    <!-- Meta tags básicas para SEO (Aparecer bem no Google) -->
+    <meta name="description" content="Alinhando a tradição da navalha com o estilo moderno que você procura em Águas Claras. Conheça nossos serviços de corte, barba e combo premium.">
+    <meta name="keywords" content="barbearia, aguas claras, brasilia, corte de cabelo, barba, degradê">
     
     <!-- Link para o arquivo de estilo CSS -->
     <link rel="stylesheet" href="style.css">
     
     <!-- Fontes do Google -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Oswald:wght@700&display=swap" rel="stylesheet">
-    
-    <!-- Ícones Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Montserrat:wght@400;600&family=Oswald:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- BOTÃO FLUTUANTE DO WHATSAPP COM IMAGEM LOCAL -->
-    <a href="https://wa.me/5561991996040" class="whats-fixo" target="_blank" aria-label="Fale conosco no WhatsApp">
-        <img src="img/zap.png" alt="WhatsApp Logo">
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="https://wa.me/5561991996040" class="whats-fixo" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+        <img src="img/zap.png" alt="Logo do WhatsApp">
     </a>
 
     <!-- CABEÇALHO E MENU DE NAVEGAÇÃO -->
-<header>
-    <nav class="navbar">
-        <!-- Logo com imagem e texto juntos -->
-        <div class="logo">
-            <img src="img/logo.png" alt="Barbearia 301 Logo" class="logo-img">
-            BARBEARIA<span>301</span>
-        </div>
-        <div class="menu-toggle" id="mobile-menu">
-            <i class="fas fa-bars"></i>
-        </div>
-        <ul class="nav-menu">
-            <li class="nav-item"><a href="#inicio">Início</a></li>
-            <li class="nav-item"><a href="#servicos">Serviços</a></li>
-            <li class="nav-item"><a href="#localizacao">Localização</a></li>
-            <li class="nav-item"><a href="https://www.instagram.com/barbearia.301/" target="_blank">Instagram</a></li>
-            <li class="nav-item"><a href="https://sites.appbarber.com.br/barbearia301-xbu6" class="btn-menu-agendar" target="_blank">Agendamento</a></li>
-        </ul>
-    </nav>
-</header>
-
-    <!-- BANNER PRINCIPAL (HERO) -->
-    <section id="inicio" class="hero">
-        <h1>Corte de Respeito</h1>
-        <p>Alinhando a tradição da navalha com o estilo moderno que você procura. Agende seu horário e sinta a experiência.</p>
-        <a href="#servicos" class="btn-cta">Conhecer Serviços</a>
-    </section>
-
-    <!-- SEÇÃO DE SERVIÇOS -->
-    <section id="servicos">
-        <h2 class="titulo-secao">Nossos Serviços</h2>
-        <div class="grid-servicos">
-            
-            <!-- Card 1: Corte -->
-            <div class="card-servico">
-                <div class="card-bg card-corte"></div>
-                <div class="card-conteudo">
-                    <i class="fas fa-scissors"></i>
-                    <h3>Corte de Cabelo</h3>
-                    <p>Do clássico ao degradê moderno, feito sob medida para seu formato de rosto.</p>
-                    <div class="preco">R$ 40,00</div>
-                </div>
+    <header>
+        <nav class="navbar" aria-label="Navegação principal">
+            <!-- Logo estruturada -->
+            <div class="logo">
+                <img src="img/logo.png" alt="Logo oficial da Barbearia 301" class="logo-img">
+                <span>BARBEARIA</span>301
             </div>
             
-            <!-- Card 2: Barba -->
-            <div class="card-servico">
-                <div class="card-bg card-barba"></div>
-                <div class="card-conteudo">
-                    <i class="fas fa-soap"></i>
-                    <h3>Barba Completa</h3>
-                    <p>Tratamento com toalha quente, massagem facial e alinhamento perfeito.</p>
-                    <div class="preco">R$ 40,00</div>
+            <!-- Botão do menu hamburguer controlado por CSS/JS -->
+            <div class="menu-toggle" id="mobile-menu" aria-label="Abrir menu de navegação" role="button" aria-expanded="false">
+                <!-- As barras são geradas via CSS puro -->
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#inicio">Início</a></li>
+                <li class="nav-item"><a href="#servicos">Serviços</a></li>
+                <li class="nav-item"><a href="#localizacao">Localização</a></li>
+                <li class="nav-item"><a href="https://www.instagram.com/barbearia.301/" target="_blank" rel="noopener">Instagram</a></li>
+                <li class="nav-item"><a href="https://sites.appbarber.com.br/barbearia301-xbu6" class="btn-menu-agendar" target="_blank" rel="noopener">Agendamento</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL DO SITE -->
+    <main>
+        
+        <!-- BANNER PRINCIPAL (HERO) -->
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h1>Corte de Respeito</h1>
+                <p>Alinhando a tradição da navalha com o estilo moderno que você procura. Agende seu horário e sinta a experiência.</p>
+                <a href="#servicos" class="btn-cta">Conhecer Serviços</a>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE SERVIÇOS -->
+        <section id="servicos" aria-labelledby="titulo-servicos">
+            <h2 id="titulo-servicos" class="titulo-secao">Nossos Serviços</h2>
+            <div class="grid-servicos">
+                
+                <!-- Card 1: Corte -->
+                <article class="card-servico">
+                    <div class="card-bg card-corte"></div>
+                    <div class="card-conteudo">
+                        <h3>Corte de Cabelo</h3>
+                        <p>Do clássico ao degradê moderno, feito sob medida para seu formato de rosto.</p>
+                        <data class="preco" value="40.00">R$ 40,00</data>
+                    </div>
+                </article>
+                
+                <!-- Card 2: Barba -->
+                <article class="card-servico">
+                    <div class="card-bg card-barba"></div>
+                    <div class="card-conteudo">
+                        <h3>Barba Completa</h3>
+                        <p>Tratamento com toalha quente, massagem facial e alinhamento perfeito.</p>
+                        <data class="preco" value="40.00">R$ 40,00</data>
+                    </div>
+                </article>
+                
+                <!-- Card 3: Combo -->
+                <article class="card-servico">
+                    <div class="card-bg card-combo"></div>
+                    <div class="card-conteudo">
+                        <h3>Combo Premium</h3>
+                        <p>O trato completo: Cabelo, barba alinhada e finalização com pomada.</p>
+                        <data class="preco" value="70.00">R$ 70,00</data>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+         <section id="localizacao" aria-labelledby="titulo-localizacao">
+            <h2 id="titulo-localizacao" class="titulo-secao">Onde Estamos</h2>
+            <div class="bloco-contato">
+                
+                <!-- Informações de endereço e horários -->
+                <address class="info-local">
+                    <h3>Endereço</h3>
+                    <p>Alameda Gravatá QD 301 rua C conjunto 1 lote 3<br>Águas Claras - Brasília DF</p>
+
+                    <h3>Horário de Atendimento</h3>
+                    <p>Segunda a Sexta: 09h às 19h<br>Sábado: 09h às 18h</p>
+
+                    <h3>Contato direto</h3>
+                    <p><a href="mailto:301barbearia@gmail.com">301barbearia@gmail.com</a></p>
+                </address>
+                
+                <!-- Bloco do Mapa Corrigido -->
+                <div class="mapa">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3838.510751682543!2d-48.01656982531746!3d-15.829730984815614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a336332387d29%3A0xc3bd5938050008f9!2sBarbearia%20301!5e0!3m2!1spt-BR!2sbr!4v1781746493397!5m2!1spt-BR!2sbr" title="Mapa de localização da Barbearia 301 em Águas Claras" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
-            
-            <!-- Card 3: Combo -->
-            <div class="card-servico">
-                <div class="card-bg card-combo"></div>
-                <div class="card-conteudo">
-                    <i class="fas fa-mustache"></i>
-                    <h3>Combo Premium</h3>
-                    <p>O trato completo: Cabelo, barba alinhada e finalização com pomada.</p>
-                    <div class="preco">R$ 70,00</div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SEÇÃO DE LOCALIZAÇÃO -->
-    <section id="localizacao">
-        <h2 class="titulo-secao">Onde Estamos</h2>
-        <div class="bloco-contato">
-            <div class="info-local">
-                <h3><i class="fas fa-map-marker-alt"></i> Endereço</h3>
-                <p>Alameda Gravatá QD 301 rua C conjunto 1 lote 3<br>Águas Claras - Brasília DF</p>
-
-                <h3><i class="fas fa-clock"></i> Horário de Atendimento</h3>
-                <p>Segunda a Sexta: 09h às 19h<br>Sábado: 09h às 18h</p>
-
-                <h3><i class="fas fa-envelope"></i> Contato direto</h3>
-                <p>301barbearia@gmail.com</p>
-            </div>
-            <div class="mapa">
-                <!-- Mapa Oficial e Real da Barbearia 301 -->
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7677.021699432439!2d-48.01656982576287!3d-15.829725823824287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a336332387d29%3A0xc3bd5938050008f9!2sBarbearia%20301!5e0!3m2!1spt-BR!2sbr!4v1781635421279!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- RODAPÉ -->
     <footer>
         <div class="redes-sociais">
-    <!-- Link do Instagram da Barbearia 301 -->
-    <a href="https://www.instagram.com/barbearia.301/" target="_blank" aria-label="Siga-nos no Instagram"><i class="fab fa-instagram"></i></a>
-    <a href="https://whatsapp.com" target="_blank" aria-label="Chame no WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/barbearia.301/" target="_blank" rel="noopener" aria-label="Siga-nos no Instagram">Instagram</a>
+            <a href="https://wa.me/5561991996040" target="_blank" rel="noopener" aria-label="Chame no WhatsApp">WhatsApp</a>
         </div>
         <p>&copy; 2026 BARBEARIA 301. Todos os direitos reservados.</p>
     </footer>

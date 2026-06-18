@@ -37,9 +37,10 @@ header {
     top: 0;
     left: 0;
     width: 100%;
-    background-color: rgba(15, 15, 18, 0.95);
+    height: 75px; 
+    background-color: #0f0f12 !important; /* Força o fundo escuro sólido para o menu não ficar transparente */
     border-bottom: 1px solid #23232e;
-    z-index: 1000;
+    z-index: 9999 !important; /* Força o menu a ficar na frente de qualquer outra imagem ou texto */
 }
 
 .navbar {
@@ -49,6 +50,10 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%; /* Garante que ocupe toda a largura */
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
 }
 
 .logo {
@@ -57,19 +62,13 @@ header {
     color: var(--cor-primaria);
     display: flex;
     align-items: center;
-    gap: 12px; /* Cria um espaço perfeito de 12px entre a imagem e o texto */
+    gap: 12px; 
 }
 
 .logo-img {
-    height: 50px; /* Define uma altura padrão elegante para o menu */
-    width: auto;  /* Mantém a proporção correta da imagem sem distorcer */
+    height: 50px; 
+    width: auto;  
     object-fit: contain;
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--cor-primaria);
 }
 
 .logo span {
@@ -109,6 +108,8 @@ header {
     align-items: center;
     text-align: center;
     padding: 20px;
+    margin-top: 75px; /* Empurra o banner para baixo para ele não cobrir o seu menu */
+    height: calc(100vh - 75px);
 }
 
 .hero h1 {
@@ -331,66 +332,223 @@ footer {
 
 /* --- RESPONSIVIDADE (MOBILE) --- */
 @media (max-width: 768px) {
-    .menu-toggle {
-        display: block;
+    header {
+        height: 75px;
+        background-color: #0f0f12 !important;
+        display: flex;
+        align-items: center;
     }
 
+    .navbar {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 20px !important;
+        height: 100%;
+        display: flex !important;
+        justify-content: space-between !important; 
+        align-items: center !important;
+        position: relative;
+    }
+
+    .logo {
+        font-size: 20px; 
+    }
+
+    .logo-img {
+        height: 40px; 
+    }
+
+    /* Ajustes focados para forçar o ícone a aparecer */
+    /* Estilo do botão hambúrguer com CSS Puro */
+    .menu-toggle {
+        display: flex !important; 
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        cursor: pointer;
+        z-index: 10000 !important;
+        position: relative;
+    }
+
+    /* Desenha as 3 barras douradas */
+    .menu-toggle::before,
+    .menu-toggle::after,
+    .menu-toggle {
+        background-image: linear-gradient(var(--cor-primaria), var(--cor-primaria));
+        background-size: 100% 3px;
+        background-repeat: no-repeat;
+    }
+
+    /* Posiciona a barra de cima e a de baixo */
+    .menu-toggle::before {
+        content: "";
+        width: 100%;
+        height: 3px;
+        background-color: var(--cor-primaria);
+    }
+
+    .menu-toggle::after {
+        content: "";
+        width: 100%;
+        height: 3px;
+        background-color: var(--cor-primaria);
+    }
+
+    /* Cria a barra do meio aproveitando o fundo do elemento */
+    .menu-toggle {
+        background-position: center;
+    }
+
+    /* Menu escondido na lateral */
     .nav-menu {
         position: fixed;
-        top: 75px;
-        right: -100%;
-        width: 100%;
+        top: 75px; 
+        right: -100%; 
+        width: 100%; 
         height: calc(100vh - 75px);
-        background-color: var(--cor-fundo);
+        background-color: #0f0f12; 
         flex-direction: column;
+        justify-content: flex-start;
         align-items: center;
-        padding-top: 50px;
-        gap: 40px;
-        transition: 0.4s ease;
-        border-top: 1px solid #23232e;
-        z-index: 999;
+        padding-top: 40px;
+        gap: 30px;
+        transition: right 0.4s ease-in-out; 
+        z-index: 9998 !important;
     }
 
     .nav-menu.active {
-        right: 0;
+        right: 0; 
+    }
+
+    .nav-item a {
+        font-size: 18px; 
+    }
+
+    .nav-menu .nav-item a[href*="instagram"],
+    .nav-menu .nav-item .btn-menu-agendar {
+        display: inline-block;
+        text-align: center;
+    }
+
+      /* --- AJUSTES DA SEÇÃO HERO NO MOBILE --- */
+    .hero {
+        margin-top: 75px; 
+        height: auto; 
+        min-height: 580px; /* Aumentado de 540px para 580px para dar mais espaço vertical */
+        padding: 80px 20px 60px; /* Mais respiro no topo e na base */
+        
+        /* Enquadramento perfeito do letreiro */
+        background-position: center 25%; /* Ajustado levemente para subir o logo do fundo */
+        background-size: 110%; /* Ajuste ideal de zoom para o texto não sumir */
+        background-repeat: no-repeat;
+    }
+
+    .hero p {
+        font-size: 15px; 
+        color: #ffffff; 
+        max-width: 100%; 
+        margin-bottom: 45px; /* Aumentado para empurrar o botão para baixo e livrar o "301" */
+        padding: 0 10px; 
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9); 
     }
 
     .hero h1 {
-        font-size: 38px;
+        font-size: 36px; 
+        line-height: 1.2;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); /* Sombra para o título destacar do fundo */
+    }
+
+    .hero p {
+        font-size: 15px; 
+        color: #ffffff; /* Força o texto a ficar branco puro para melhorar a leitura */
+        max-width: 100%; 
+        margin-bottom: 35px;
+        padding: 0 10px; 
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9); /* Sombra no parágrafo para garantir a leitura */
+    }
+
+    .btn-cta {
+        width: 100%; 
+        max-width: 260px; 
+        padding: 15px 20px; 
+        font-size: 15px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Sombra no botão para dar efeito de profundidade */
+    }
+
+    /* --- AJUSTES DA SEÇÃO DE SERVIÇOS NO MOBILE --- */
+    #servicos {
+        padding: 60px 20px 40px; /* Reduz o espaçamento exagerado do topo no celular */
+    }
+
+    .titulo-secao {
+        font-size: 28px; /* Diminui levemente o título da seção para harmonizar */
+        margin-bottom: 35px;
+    }
+
+    .grid-servicos {
+        gap: 20px; /* Reduz o espaço entre um card e outro */
+    }
+
+    .card-conteudo {
+        padding: 35px 20px; /* Deixa o card menos esticado verticalmente no celular */
+    }
+
+    .card-conteudo i {
+        font-size: 38px; /* Diminui um pouco os ícones (tesoura, navalha etc) */
+        margin-bottom: 15px;
+    }
+
+    .card-conteudo h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .card-conteudo p {
+        font-size: 13.5px;
+        margin-bottom: 20px;
+    }
+
+    .preco {
+        font-size: 24px;
+    }
+
+    /* --- AJUSTES DA SEÇÃO DE LOCALIZAÇÃO NO MOBILE --- */
+    #localizacao {
+        padding: 60px 20px; /* Reduz os grandes espaçamentos do topo e base */
     }
 
     .bloco-contato {
-        grid-template-columns: 1fr;
-        gap: 40px;
+        grid-template-columns: 1fr; /* Muda de 2 colunas para 1 coluna (empilhado) */
+        gap: 40px; /* Dá um espaço saudável entre o texto de informações e o mapa */
     }
 
-    /* Botão de destaque para o Instagram no menu de navegação */
-.nav-menu .nav-item a[href*="instagram"] {
-    color: var(--cor-primaria);
-    border: 1px solid var(--cor-primaria);
-    padding: 6px 12px;
-    border-radius: 4px;
-    transition: background 0.3s, color 0.3s;
-}
+    .info-local {
+        text-align: center; /* Centraliza as informações de endereço e horário no celular */
+    }
 
-.nav-menu .nav-item a[href*="instagram"]:hover {
-    background-color: var(--cor-primaria);
-    color: #000;
-}
+    .info-local h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
 
-/* Estilo para o botão de agendamento externo no menu superior */
-.nav-menu .nav-item .btn-menu-agendar {
-    background-color: var(--cor-primaria);
-    color: #000 !important; 
-    padding: 6px 16px;
-    border-radius: 4px;
-    font-weight: 700;
-    transition: background-color 0.3s, transform 0.2s;
-}
+    .info-local p {
+        font-size: 14px;
+        margin-bottom: 25px; /* Espaço entre os blocos de informação */
+    }
 
-.nav-menu .nav-item .btn-menu-agendar:hover {
-    background-color: #e5b860;
-    transform: scale(1.05);
-}
+    .mapa iframe {
+        height: 280px; /* Reduz levemente a altura do mapa para não ocupar a tela mobile inteira */
+        border-radius: 8px;
+    }
 
+    /* --- AJUSTE DO BOTÃO DO WHATSAPP NO MOBILE --- */
+    .whats-fixo {
+        bottom: 20px;
+        right: 20px;
+        width: 55px; /* Reduz ligeiramente o tamanho para telas menores */
+        height: 55px;
+    }
 }
